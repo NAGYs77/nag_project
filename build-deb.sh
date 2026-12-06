@@ -49,5 +49,7 @@ exit 0
 POUT
 
 chmod 755 "$ROOT/DEBIAN/postinst" "$ROOT/DEBIAN/postrm"
+find "$ROOT" -type d -exec chmod 755 {} +
+find "$ROOT/usr" -type f -exec chmod 644 {} +
 dpkg-deb --build --root-owner-group "$ROOT"
 echo "Paquet cree : build/$PKG.deb"
